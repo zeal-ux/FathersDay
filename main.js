@@ -1,5 +1,20 @@
 import './style.css'
 
+// ── Typewriter ─────────────────────────────────────────────────────────────
+function typewriter(el, text, speed = 90) {
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'tw-cursor';
+  el.appendChild(cursor);
+  const tick = setInterval(() => {
+    if (i < text.length) {
+      cursor.insertAdjacentText('beforebegin', text[i++]);
+    } else {
+      clearInterval(tick);
+    }
+  }, speed);
+}
+
 // ── Smooth scroll helpers ──────────────────────────────────────────────────
 function scrollTo(id) {
   const el = document.getElementById(id);
@@ -8,8 +23,11 @@ function scrollTo(id) {
 
 // ── Button wiring ──────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  typewriter(document.getElementById('typewriter'), "I'm Zeal!");
+
   document.getElementById('btn-message').addEventListener('click', () => scrollTo('message'));
   document.getElementById('btn-learn').addEventListener('click',   () => scrollTo('about'));
+  document.getElementById('btn-scroll').addEventListener('click',  () => scrollTo('about'));
 
   // ── Nav shrink on scroll ─────────────────────────────────────────────────
   const nav = document.querySelector('nav');
